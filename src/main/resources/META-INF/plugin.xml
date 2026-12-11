@@ -1,0 +1,40 @@
+<idea-plugin>
+  <id>dev.lupa.intellij</id>
+  <name>Lupa</name>
+  <vendor>Lupa</vendor>
+  <description><![CDATA[
+    See what a running Java application does at a line of your code, without a new build or a restart.
+    Put the caret on a line, choose "Watch this line with Lupa", and the values captured in the running
+    application appear in the Lupa tool window. Needs a Lupa server and the Lupa agent in the application.
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.java</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceImplementation="dev.lupa.idea.LupaSettings"/>
+    <applicationConfigurable parentId="tools" instance="dev.lupa.idea.LupaConfigurable"
+                             id="dev.lupa.idea.settings" displayName="Lupa"/>
+    <toolWindow id="Lupa" anchor="bottom" icon="/icons/lupaToolWindow.svg" factoryClass="dev.lupa.idea.LupaToolWindowFactory"/>
+    <notificationGroup id="Lupa" displayType="BALLOON"/>
+    <editorFactoryListener implementation="dev.lupa.idea.LupaEditorListener"/>
+  </extensions>
+
+  <actions>
+    <action id="dev.lupa.idea.WatchLine" class="dev.lupa.idea.WatchLineAction"
+            text="Watch with Lupa" description="Capture the variables on this line, or on every line of the selected block, in the running application"/>
+    <action id="dev.lupa.idea.WatchErrors" class="dev.lupa.idea.WatchErrorsAction"
+            text="Catch Errors in This Class with Lupa" description="Capture the variables when an error leaves this class"/>
+    <group id="dev.lupa.idea.EditorGroup">
+      <separator/>
+      <reference ref="dev.lupa.idea.WatchLine"/>
+      <reference ref="dev.lupa.idea.WatchErrors"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </group>
+    <group id="dev.lupa.idea.GutterGroup">
+      <separator/>
+      <reference ref="dev.lupa.idea.WatchLine"/>
+      <add-to-group group-id="EditorGutterPopupMenu" anchor="last"/>
+    </group>
+  </actions>
+</idea-plugin>
