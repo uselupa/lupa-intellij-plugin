@@ -7,4 +7,4 @@ Build (JDK 21 and Gradle 8.5 or newer; no Gradle wrapper is included):
     gradle build
     gradle buildPlugin   # the plugin zip lands in build/distributions
 
-Part of [Lupa](https://github.com/lupa-dev/lupa).
+Part of [Lupa](https://github.com/uselupa/lupa).
